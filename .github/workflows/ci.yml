@@ -55,12 +55,14 @@ jobs:
 
       - name: Build Docker image
         run: |
+          OWNER="${GITHUB_REPOSITORY_OWNER,,}"
           docker build \
-            -t ghcr.io/${{ github.repository_owner }}/pawpal:latest \
-            -t ghcr.io/${{ github.repository_owner }}/pawpal:${{ github.sha }} \
-            .
+          -t ghcr.io/$OWNER/pawpal:latest \
+          -t ghcr.io/$OWNER/pawpal:${GITHUB_SHA} \
+          .
 
       - name: Push Docker image
         run: |
-          docker push ghcr.io/${{ github.repository_owner }}/pawpal:latest
-          docker push ghcr.io/${{ github.repository_owner }}/pawpal:${{ github.sha }}
+          OWNER="${GITHUB_REPOSITORY_OWNER,,}"
+          docker push ghcr.io/$OWNER/pawpal:latest
+          docker push ghcr.io/$OWNER/pawpal:${GITHUB_SHA}
