@@ -145,3 +145,34 @@ backend/*.db
 backend/*.db-shm
 backend/*.db-wal
 backend/pawpal.json
+
+# Terraform
+terraform/.terraform/
+terraform/*.tfstate
+terraform/*.tfstate.*
+terraform/*.tfvars
+terraform/*.tfvars.json
+terraform/crash.log
+terraform/crash.*.log
+terraform/override.tf
+terraform/override.tf.json
+terraform/*_override.tf
+terraform/*_override.tf.json
+
+# Terraform plans
+terraform/*.tfplan
+terraform/plan
+
+# Ansible
+ansible/*.retry
+
+# SSH keys / credentials
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_rsa.pub
+
+# Project SSH key
+pawpal_azure
